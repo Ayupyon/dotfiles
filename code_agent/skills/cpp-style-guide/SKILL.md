@@ -45,6 +45,32 @@ void AppendSuffix(const std::string &suffix, std::string *text) {
 void DoNothing() {}
 ```
 
+## Comments
+
+Follow the [Google C++ Style Guide — Comments](https://google.github.io/styleguide/cppguide.html#Comments):
+
+- Prefer self-documenting code first; add comments when contracts, invariants,
+  or rationale are not obvious from reading the code.
+- Use `//` consistently (preferred over `/* ... */` unless the project specifies
+  otherwise).
+- **File comments**: include a file-level comment describing the contents and
+  usage when a file declares multiple abstractions or non-obvious APIs. Preserve
+  any existing license boilerplate.
+- **Class and struct comments**: describe what the type represents, how to use
+  it, and important invariants or thread-safety expectations.
+- **Function comments**: comment declarations (usually in headers) with what the
+  function does, inputs/outputs, ownership or lifetime expectations,
+  preconditions, and edge cases. Comment definitions only for non-obvious
+  implementation details or why an approach is chosen.
+- **Variable and data-member comments**: document meaning, units, valid ranges,
+  or nullable/sentinel semantics when the name and type are not sufficient.
+- **Implementation comments**: explain tricky, subtle, or
+  performance/correctness-critical logic; avoid narrating straightforward
+  statements.
+- **TODO comments**: write `// TODO(<bug-id or owner>): <description>` with
+  actionable context.
+- Write clear, grammatically sound prose with normal sentence punctuation.
+
 ## Format C++ Changes
 
 1. Check for `clang-format` on `PATH` without triggering an installation. If it is

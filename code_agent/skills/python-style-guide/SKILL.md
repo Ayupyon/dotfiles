@@ -36,6 +36,29 @@ hooks, and CI configuration.
   project configuration establishes the effective mode; do not assume a tool's
   built-in default is standard.
 
+## Comments and Docstrings
+
+Follow the [Google Python Style Guide — Comments and Docstrings](https://google.github.io/styleguide/pyguide.html#38-comments-and-docstrings):
+
+- **Docstrings (`"""..."""`)**:
+  - Use triple double quotes (`"""`) per PEP 257.
+  - Begin with a concise one-line summary (at most 80 characters) ending with
+    terminal punctuation (`.`, `?`, or `!`), followed by a blank line and
+    additional details when needed.
+  - Document modules, public or non-trivial classes (`Attributes:` when
+    helpful), and functions/methods using Google-style sections (`Args:`,
+    `Returns:` or `Yields:` for generators, `Raises:`) where they add
+    information beyond the signature.
+  - Do not duplicate PEP 484 type annotations inside docstrings.
+- **Block and inline comments (`#`)**:
+  - Use block comments before complex or non-obvious logic to explain why; avoid
+    restating obvious code.
+  - Use inline comments sparingly on non-obvious lines, separated from the code
+    by at least two spaces.
+  - Use proper capitalization, spelling, and punctuation.
+- **TODO comments**: use `# TODO(<bug-id or owner>): <description>` (or
+  `# TODO: <description>` with issue context) to describe remaining work.
+
 ## Validate Python Changes
 
 Prefer the project's configured commands because they preserve its environment,

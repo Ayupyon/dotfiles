@@ -25,7 +25,3 @@ Refer to `anti-defensive-writting` for chat responses description guidelines.
 + Good candidates to extract: self-contained sub-steps with a clear name and narrow input/output surface, low-level details mixed into orchestration logic, or deeply nested branches.
 + Avoid mechanical splitting: do not split solely to meet a line count, do not extract trivial wrappers that obscure control flow, and do not refactor unrelated existing long functions outside the requested scope.
 + Use blank lines (vertical whitespace) to separate distinct blocks of logic that are best kept within the same function.
-
-### Comment Writing
-
-Use the `code-comment-style-guide` skill as the default when deciding whether to add a source-code comment and when writing, editing, or reviewing comments. Follow more specific project and language requirements where they apply.

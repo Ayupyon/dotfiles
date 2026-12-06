@@ -1,6 +1,6 @@
 ---
 name: rust-style-guide
-description: Apply the default Rust style when writing, modifying, refactoring, or reviewing Rust code without specific project guidance. Use rust-analyzer and stable rustfmt defaults with manually maintained item-level imports, and check newly written code with rust-analyzer and format it with rustfmt.
+description: Apply the default Rust style when writing, modifying, refactoring, or reviewing Rust code without specific project guidance. Use rust-analyzer and stable rustfmt defaults with manually maintained item-level imports, follow the Google Rust Style Guide for comments and documentation, and check newly written code with rust-analyzer and format it with rustfmt.
 ---
 
 # Rust Style Guide
@@ -39,6 +39,28 @@ the equivalent LSP initialization option.
 
 Use stable rustfmt options for formatting. Do not enable `imports_granularity`,
 `unstable_features`, or switch to nightly rustfmt to enforce this import rule.
+
+## Comments and Documentation
+
+Follow the [Google Rust Style Guide](https://google.github.io/styleguide/rustguide.html)
+for comments and documentation:
+
+- **Doc comments (`///` and `//!`)**:
+  - Use `///` for item documentation (functions, structs, enums, traits, type
+    aliases) and `//!` for crate-level or module-level documentation.
+  - Write doc comments directly in source using standard Markdown rather than
+    generating documentation via macros.
+  - Document public APIs with value-adding descriptions; omit trivial
+    restatements of item names (for example, self-explanatory enum variants).
+  - Document panic conditions (`# Panics`), error conditions (`# Errors`),
+    safety invariants for `unsafe` items (`# Safety`), and concise usage
+    examples (`# Examples`) where helpful.
+- **Implementation comments (`//`)**:
+  - Use `//` for implementation notes, non-obvious invariants or rationale, and
+    `// TODO(...)` items not intended for API consumers.
+  - Mixing `///` doc comments and `//` implementation comments on the same item
+    is acceptable to separate public documentation from internal notes.
+  - Avoid narrating obvious code; write clear, properly punctuated prose.
 
 ## Validate Rust Changes
 
